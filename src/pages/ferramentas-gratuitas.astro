@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE_URL } from '../consts.js';
+
+const title = 'Ferramentas Gratuitas para Nail Designer';
+const description =
+  'Ferramentas gratuitas para nail designer: calculadora de preço, checklist de atendimento, modelo de bio e ideias de posts.';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: 'Ferramentas Gratuitas', item: `${SITE_URL}/ferramentas-gratuitas/` },
+  ],
+};
+---
+<BaseLayout title={title} description={description} extraSchemas={[breadcrumbSchema]}>
+  <div class="container">
+    <Breadcrumbs crumbs={[{ nome: 'Início', url: '/' }, { nome: 'Ferramentas Gratuitas' }]} />
+
+    <h1>Ferramentas gratuitas</h1>
+    <p>Recursos práticos para usar agora — sem cadastro, sem custo.</p>
+
+    <div class="grid-ferramentas">
+      <div class="ferramenta-card">
+        <h3>🧮 Calculadora de preço</h3>
+        <p>Descubra o preço mínimo do seu serviço com base em material, tempo e custo fixo.</p>
+        <a href="/calculadora-preco-nail-designer/">Usar calculadora →</a>
+      </div>
+
+      <div class="ferramenta-card">
+        <h3>✅ Checklist de atendimento</h3>
+        <p>Passo a passo de preparo e biossegurança para não pular etapa em nenhum atendimento.</p>
+        <a href="/cuidados/preparo-da-unha/">Ver checklist →</a>
+      </div>
+
+      <div class="ferramenta-card">
+        <h3>📝 Modelo de bio</h3>
+        <p>Três modelos prontos de bio de Instagram para adaptar ao seu perfil.</p>
+        <a href="/bio-para-instagram-nail-designer/">Ver modelos de bio →</a>
+      </div>
+
+      <div class="ferramenta-card">
+        <h3>💡 Ideias de posts</h3>
+        <p>Conteúdos organizados por objetivo: atrair, educar, vender e fidelizar.</p>
+        <a href="/ideias-de-posts-nail-designer/">Ver ideias de posts →</a>
+      </div>
+
+      <div class="ferramenta-card">
+        <h3>🛒 Lista de materiais</h3>
+        <p>O que comprar primeiro para montar seu kit sem gastar errado.</p>
+        <a href="/materiais-para-nail-designer-iniciante/">Ver lista de materiais →</a>
+      </div>
+
+      <div class="ferramenta-card">
+        <h3>💰 Tabela de preços</h3>
+        <p>Modelo de organização de serviços por categoria, pronta para adaptar.</p>
+        <a href="/tabela-de-precos-nail-designer/">Ver modelo de tabela →</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

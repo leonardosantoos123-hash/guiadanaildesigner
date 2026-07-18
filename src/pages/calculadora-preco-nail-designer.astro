@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE_URL } from '../consts.js';
+
+const title = 'Calculadora de Preço para Nail Designer: quanto cobrar sem prejuízo';
+const description =
+  'Calculadora gratuita para nail designer: insira custo de material, tempo, custo fixo e margem de lucro e receba o preço mínimo recomendado para o seu serviço.';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: 'Ferramentas Gratuitas', item: `${SITE_URL}/ferramentas-gratuitas/` },
+    { '@type': 'ListItem', position: 3, name: 'Calculadora de Preço', item: `${SITE_URL}/calculadora-preco-nail-designer/` },
+  ],
+};
+---
+<BaseLayout title={title} description={description} extraSchemas={[breadcrumbSchema]}>
+  <div class="container">
+    <Breadcrumbs
+      crumbs={[
+        { nome: 'Início', url: '/' },
+        { nome: 'Ferramentas Gratuitas', url: '/ferramentas-gratuitas/' },
+        { nome: 'Calculadora de Preço' },
+      ]}
+    />
+
+    <h1>Calculadora de preço para nail designer</h1>
+    <p>
+      Preencha os campos abaixo com números reais do seu atendimento. O resultado é uma
+      referência de <strong>preço mínimo</strong> — o quanto você precisa cobrar para cobrir
+      material, tempo, custo fixo e ainda ter lucro real. Veja também como interpretar cada
+      número em <a href="/quanto-cobrar-alongamento-em-gel/">quanto cobrar no alongamento em gel</a>.
+    </p>
+
+    <form id="form-calculadora" class="calculadora-form" aria-label="Calculadora de preço para nail designer">
+      <div class="campo">
+        <label for="custoMaterial">Custo de material por atendimento (R$)</label>
+        <input type="number" id="custoMaterial" min="0" step="0.01" required value="25" />
+      </div>
+
+      <div class="campo">
+        <label for="tempoGasto">Tempo gasto no atendimento (minutos)</label>
+        <input type="number" id="tempoGasto" min="1" step="1" required value="90" />
+      </div>
+
+      <div class="campo">
+        <label for="valorHora">Valor desejado por hora de trabalho (R$)</label>
+        <input type="number" id="valorHora" min="0" step="0.01" required value="30" />
+      </div>
+
+      <div class="campo">
+        <label for="custoFixoMensal">Custo fixo mensal estimado (R$)</label>
+        <input type="number" id="custoFixoMensal" min="0" step="0.01" required value="600" />
+      </div>
+
+      <div class="campo">
+        <label for="atendimentosMes">Atendimentos por mês</label>
+        <input type="number" id="atendimentosMes" min="1" step="1" required value="40" />
+      </div>
+
+      <div class="campo">
+        <label for="margemLucro">Margem de lucro desejada (%)</label>
+        <input type="number" id="margemLucro" min="0" step="1" required value="30" />
+      </div>
+
+      <button type="submit" class="btn-afiliado" style="border:none; cursor:pointer;">Calcular preço</button>
+    </form>
+
+    <div id="resultado" class="resultado-calculadora" hidden>
+      <h2>Resultado</h2>
+      <p id="resultadoTexto"></p>
+      <p id="resultadoAlerta"></p>
+      <p style="font-size:0.85rem; color:var(--cor-texto-suave);">
+        Este resultado é uma referência baseada nos números que você informou. Custos reais
+        (impostos, deslocamento, produtos específicos) podem variar — ajuste conforme sua
+        realidade.
+      </p>
+    </div>
+
+    <section style="margin-top:3rem;">
+      <h2>Como o cálculo funciona</h2>
+      <ol>
+        <li><strong>Custo por hora do seu tempo</strong> = valor desejado por hora ÷ 60 × minutos do atendimento.</li>
+        <li><strong>Rateio do custo fixo</strong> = custo fixo mensal ÷ atendimentos por mês.</li>
+        <li><strong>Custo real do atendimento</strong> = material + custo do tempo + rateio do custo fixo.</li>
+        <li><strong>Preço mínimo recomendado</strong> = custo real × (1 + margem de lucro).</li>
+      </ol>
+      <p>
+        Depois de calcular o preço de um serviço, organize todos os seus serviços em uma
+        <a href="/tabela-de-precos-nail-designer/"> tabela de preços completa</a>.
+      </p>
+    </section>
+  </div>
+
+  <script>
+    const form = document.getElementById('form-calculadora');
+    const resultado = document.getElementById('resultado');
+    const resultadoTexto = document.getElementById('resultadoTexto');
+    const resultadoAlerta = document.getElementById('resultadoAlerta');
+
+    function formatarMoeda(valor: number) {
+      return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const custoMaterial = parseFloat((document.getElementById('custoMaterial') as HTMLInputElement).value) || 0;
+      const tempoGasto = parseFloat((document.getElementById('tempoGasto') as HTMLInputElement).value) || 0;
+      const valorHora = parseFloat((document.getElementById('valorHora') as HTMLInputElement).value) || 0;
+      const custoFixoMensal = parseFloat((document.getElementById('custoFixoMensal') as HTMLInputElement).value) || 0;
+      const atendimentosMes = parseFloat((document.getElementById('atendimentosMes') as HTMLInputElement).value) || 1;
+      const margemLucro = parseFloat((document.getElementById('margemLucro') as HTMLInputElement).value) || 0;
+
+      const custoTempo = (valorHora / 60) * tempoGasto;
+      const rateioFixo = custoFixoMensal / atendimentosMes;
+      const custoReal = custoMaterial + custoTempo + rateioFixo;
+      const precoMinimo = custoReal * (1 + margemLucro / 100);
+
+      resultadoTexto!.innerHTML = `
+        Custo real do atendimento: <strong>${formatarMoeda(custoReal)}</strong><br />
+        Preço mínimo recomendado: <strong style="font-size:1.3em;">${formatarMoeda(precoMinimo)}</strong>
+      `;
+
+      if (margemLucro < 15) {
+        resultadoAlerta!.textContent =
+          '⚠️ Sua margem de lucro está baixa (abaixo de 15%). Isso deixa pouca folga para imprevistos, promoções ou reajuste de material.';
+      } else {
+        resultadoAlerta!.textContent = '';
+      }
+
+      resultado!.hidden = false;
+      resultado!.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+</BaseLayout>

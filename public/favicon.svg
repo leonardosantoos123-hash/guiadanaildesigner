@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#c2185b"/>
+  <!-- esmalte / unha estilizada -->
+  <path d="M32 12c-6 0-9 4-9 9v18c0 7 4 11 9 11s9-4 9-11V21c0-5-3-9-9-9z" fill="#fff"/>
+  <path d="M32 12c-6 0-9 4-9 9v6h18v-6c0-5-3-9-9-9z" fill="#f8bbd0"/>
+</svg>

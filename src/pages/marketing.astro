@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE_URL } from '../consts.js';
+
+const title = 'Marketing e Instagram para Nail Designer';
+const description =
+  'Como conseguir clientes, montar bio de Instagram, tirar fotos boas e postar com estratégia como nail designer.';
+
+const artigosMarketing = (
+  await getCollection('artigos', ({ data }) => !data.draft && data.categoria === 'marketing')
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: 'Marketing', item: `${SITE_URL}/marketing/` },
+  ],
+};
+---
+<BaseLayout title={title} description={description} extraSchemas={[breadcrumbSchema]}>
+  <div class="container-largo">
+    <div class="container" style="padding-left:0; padding-right:0;">
+      <Breadcrumbs crumbs={[{ nome: 'Início', url: '/' }, { nome: 'Marketing' }]} />
+      <h1>Marketing e Instagram</h1>
+      <p>Divulgação prática para lotar agenda — sem depender de sorte ou de anúncio caro.</p>
+    </div>
+
+    <div class="grid-cards">
+      {artigosMarketing.map((a) => (
+        <article class="card">
+          <a href={`/${a.slug}/`}>
+            <div class="card-corpo">
+              <h3>{a.data.title}</h3>
+              <p>{a.data.description}</p>
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+<BaseLayout
+  title="Política de Cookies — Guia da Nail Designer"
+  description="O que são cookies, quais usamos no Guia da Nail Designer e como você pode gerenciá-los."
+>
+  <div class="container">
+    <Breadcrumbs crumbs={[{ nome: 'Início', url: '/' }, { nome: 'Política de Cookies' }]} />
+    <h1>Política de Cookies</h1>
+
+    <p><em>Última atualização: {'<<verificar: data>>'}.</em></p>
+
+    <h2>O que são cookies</h2>
+    <p>
+      Cookies são pequenos arquivos de texto armazenados no seu navegador quando
+      você visita um site. Eles ajudam o site a funcionar, a lembrar preferências
+      e a entender como os visitantes o utilizam.
+    </p>
+
+    <h2>Cookies que utilizamos</h2>
+    <ul>
+      <li>
+        <strong>Essenciais:</strong> necessários para o funcionamento básico do
+        site.
+      </li>
+      <li>
+        <strong>Analíticos:</strong> Google Analytics 4, para medir audiência e
+        desempenho de forma agregada e anônima.
+      </li>
+      <li>
+        <strong>De terceiros / afiliados:</strong> plataformas como Amazon,
+        Mercado Livre e Shopee podem definir cookies de rastreamento de
+        comissão quando você clica em um link de afiliado.
+      </li>
+    </ul>
+
+    <h2>Como gerenciar cookies</h2>
+    <p>
+      Você pode aceitar ou recusar cookies no banner de consentimento exibido na
+      sua primeira visita. Também é possível bloquear ou apagar cookies nas
+      configurações do seu navegador. Note que desativar alguns cookies pode
+      afetar a experiência no site.
+    </p>
+
+    <p>
+      Para mais informações sobre o tratamento dos seus dados, consulte a nossa
+      <a href="/politica-de-privacidade/">Política de Privacidade</a>.
+    </p>
+
+    <p style="font-size: 0.85rem; color: var(--cor-texto-suave);">
+      Este documento é um modelo base e não constitui aconselhamento jurídico.
+    </p>
+  </div>
+</BaseLayout>

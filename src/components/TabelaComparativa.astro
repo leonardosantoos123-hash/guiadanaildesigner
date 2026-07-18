@@ -1,0 +1,36 @@
+---
+// Tabela comparativa reutilizável.
+// Uso:
+//   <TabelaComparativa
+//     colunas={["Critério", "Cabine LED", "Cabine UV"]}
+//     linhas={[
+//       ["Tempo de cura", "30–60 s", "2–3 min"],
+//       ...
+//     ]}
+//   />
+interface Props {
+  colunas: string[];
+  linhas: (string | number)[][];
+  legenda?: string;
+}
+const { colunas, linhas, legenda } = Astro.props;
+---
+<div class="tabela-comparativa">
+  <table>
+    {legenda && <caption class="sr-only">{legenda}</caption>}
+    <thead>
+      <tr>
+        {colunas.map((c) => <th scope="col">{c}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {linhas.map((linha) => (
+        <tr>
+          {linha.map((celula, i) =>
+            i === 0 ? <th scope="row">{celula}</th> : <td>{celula}</td>
+          )}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

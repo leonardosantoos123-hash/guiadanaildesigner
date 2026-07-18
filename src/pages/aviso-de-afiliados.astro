@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+<BaseLayout
+  title="Aviso de Afiliados — Guia da Nail Designer"
+  description="Como o Guia da Nail Designer ganha dinheiro: explicação transparente sobre links de afiliado e parcerias."
+>
+  <div class="container">
+    <Breadcrumbs crumbs={[{ nome: 'Início', url: '/' }, { nome: 'Aviso de Afiliados' }]} />
+    <h1>Aviso de Afiliados</h1>
+
+    <p><em>Última atualização: {'<<verificar: data>>'}.</em></p>
+
+    <p>
+      O <strong>Guia da Nail Designer</strong> participa de programas de afiliados.
+      Isso significa que algumas das recomendações de produtos no site contêm
+      <strong>links de afiliado</strong>. Quando você clica em um desses links e
+      faz uma compra, podemos receber uma comissão da loja —
+      <strong>sem nenhum custo adicional para você</strong>. O preço que você paga
+      é exatamente o mesmo.
+    </p>
+
+    <h2>Programas dos quais participamos</h2>
+    <ul>
+      <li>Amazon Associados (Programa de Associados da Amazon.com.br)</li>
+      <li>Mercado Livre Afiliados</li>
+      <li>Shopee Afiliados</li>
+      <li>AliExpress (Programa de Afiliados / Portals)</li>
+      <li>Plataformas de cursos digitais (Hotmart, Eduzz)</li>
+    </ul>
+
+    <p>
+      Como participante do Programa de Associados da Amazon, este site ganha
+      comissões sobre compras qualificadas realizadas por meio dos links para a
+      Amazon.
+    </p>
+
+    <h2>Nosso critério de recomendação</h2>
+    <p>
+      As comissões <strong>não influenciam</strong> nossa opinião. Recomendamos
+      apenas produtos que consideramos adequados para o resultado de cada
+      tutorial. Quando comparamos opções, buscamos apresentar prós e contras de
+      forma honesta. Não publicamos avaliações, notas ou depoimentos fabricados.
+    </p>
+
+    <h2>Identificação dos links</h2>
+    <p>
+      Os links de afiliado são marcados tecnicamente com o atributo
+      <code>rel="sponsored nofollow"</code> e acompanhados de um aviso visível
+      junto às recomendações de produto.
+    </p>
+
+    <h2>Dúvidas</h2>
+    <p>
+      Qualquer pergunta sobre como funcionam nossas parcerias pode ser enviada
+      pela página de <a href="/contato/">Contato</a>.
+    </p>
+  </div>
+</BaseLayout>

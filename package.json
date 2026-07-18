@@ -1,0 +1,19 @@
+{
+  "name": "guiadanaildesigner",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Blog de tutoriais gratuitos de nail design — guiadanaildesigner.com.br",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^3.1.7",
+    "@astrojs/sitemap": "^3.2.1",
+    "astro": "^4.16.0",
+    "sharp": "^0.33.5"
+  }
+}

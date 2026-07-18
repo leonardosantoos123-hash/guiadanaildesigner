@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE_URL, CATEGORIAS_ARTIGO, getSilo } from '../consts.js';
+
+const title = 'Blog: todos os artigos para nail designer';
+const description =
+  'Todos os artigos do Guia da Nail Designer: técnica, materiais, precificação, marketing e profissionalização, do mais recente para o mais antigo.';
+
+const artigos = await getCollection('artigos', ({ data }) => !data.draft);
+const tutoriais = await getCollection('tutoriais', ({ data }) => !data.draft);
+
+const todos = [
+  ...artigos.map((a) => ({
+    title: a.data.title,
+    description: a.data.description,
+    pubDate: a.data.pubDate,
+    url: `/${a.slug}/`,
+    rotulo: CATEGORIAS_ARTIGO[a.data.categoria] ?? a.data.categoria,
+  })),
+  ...tutoriais.map((t) => ({
+    title: t.data.title,
+    description: t.data.description,
+    pubDate: t.data.pubDate,
+    url: `/${t.data.silo}/${t.slug}/`,
+    rotulo: getSilo(t.data.silo)?.nome ?? t.data.silo,
+  })),
+].sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog/` },
+  ],
+};
+---
+<BaseLayout title={title} description={description} extraSchemas={[breadcrumbSchema]}>
+  <div class="container-largo">
+    <div class="container" style="padding-left:0; padding-right:0;">
+      <Breadcrumbs crumbs={[{ nome: 'Início', url: '/' }, { nome: 'Blog' }]} />
+      <h1>Blog</h1>
+      <p>{todos.length} artigos, do mais recente para o mais antigo.</p>
+    </div>
+
+    <div class="grid-cards">
+      {todos.map((item) => (
+        <article class="card">
+          <a href={item.url}>
+            <div class="card-corpo">
+              <span class="badge-silo">{item.rotulo}</span>
+              <h3 style="margin-top:0.5rem;">{item.title}</h3>
+              <p>{item.description}</p>
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

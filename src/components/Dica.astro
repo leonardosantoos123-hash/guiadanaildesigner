@@ -1,0 +1,12 @@
+---
+// Bloco de dica de profissional (fundo rosa). Aumenta valor e tempo de página.
+// Uso em MDX: <Dica titulo="Dica de pro">Texto da dica aqui.</Dica>
+interface Props {
+  titulo?: string;
+}
+const { titulo = '💡 Dica de profissional' } = Astro.props;
+---
+<div class="bloco-dica" role="note">
+  <strong>{titulo}</strong>
+  <slot />
+</div>

@@ -1,0 +1,61 @@
+---
+// Página-pilar de cada silo: lista todos os tutoriais da categoria.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SILOS, getSilo } from '../../consts.js';
+
+export async function getStaticPaths() {
+  return SILOS.map((silo) => ({
+    params: { silo: silo.slug },
+    props: { silo },
+  }));
+}
+
+const { silo } = Astro.props;
+const tutoriais = await getCollection(
+  'tutoriais',
+  ({ data }) => data.silo === silo.slug && !data.draft
+);
+// Mais recentes primeiro.
+tutoriais.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<BaseLayout
+  title={`${silo.titulo} — Guia da Nail Designer`}
+  description={silo.descricao}
+>
+  <div class="container-largo">
+    <Breadcrumbs crumbs={[{ nome: 'Início', url: '/' }, { nome: silo.nome }]} />
+    <h1>{silo.titulo}</h1>
+    <p style="font-size: 1.1rem; color: var(--cor-texto-suave); max-width: 700px;">
+      {silo.descricao}
+    </p>
+
+    {tutoriais.length === 0 ? (
+      <p>Em breve novos tutoriais nesta categoria. 💅</p>
+    ) : (
+      <div class="grid-cards">
+        {tutoriais.map((t) => (
+          <article class="card">
+            <a href={`/${t.data.silo}/${t.slug}/`}>
+              {t.data.heroImage && (
+                <img
+                  class="card-img"
+                  src={t.data.heroImage}
+                  alt={t.data.heroAlt ?? t.data.title}
+                  width="350"
+                  height="197"
+                  loading="lazy"
+                />
+              )}
+              <div class="card-corpo">
+                <h3>{t.data.title}</h3>
+                <p>{t.data.description}</p>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+    )}
+  </div>
+</BaseLayout>

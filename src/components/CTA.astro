@@ -1,0 +1,18 @@
+---
+// CTA final — kit completo ou curso digital (Hotmart/Eduzz).
+// Uso: <CTA titulo="..." texto="..." botao="..." link="<<LINK_AFILIADO_xxx>>" />
+interface Props {
+  titulo: string;
+  texto: string;
+  botao: string;
+  link: string;
+}
+const { titulo, texto, botao, link } = Astro.props;
+---
+<div class="cta-box">
+  <h3>{titulo}</h3>
+  <p>{texto}</p>
+  <a class="btn-afiliado" href={link} target="_blank" rel="sponsored nofollow noopener">
+    {botao}
+  </a>
+</div>

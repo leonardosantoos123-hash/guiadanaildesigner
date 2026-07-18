@@ -1,0 +1,179 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_TITLE, SITE_DESCRIPTION, SILOS } from '../consts.js';
+
+const artigos = await getCollection('artigos', ({ data }) => !data.draft);
+const tutoriais = await getCollection('tutoriais', ({ data }) => !data.draft);
+
+const artigosMarketing = artigos.filter((a) => a.data.categoria === 'marketing').slice(0, 3);
+const artigosPrecificacao = artigos.filter((a) => a.data.categoria === 'precificacao').slice(0, 3);
+
+const recentesTodos = [
+  ...artigos.map((a) => ({ title: a.data.title, description: a.data.description, pubDate: a.data.pubDate, url: `/${a.slug}/` })),
+  ...tutoriais.map((t) => ({ title: t.data.title, description: t.data.description, pubDate: t.data.pubDate, url: `/${t.data.silo}/${t.slug}/` })),
+]
+  .sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf())
+  .slice(0, 6);
+---
+<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+  <section class="hero">
+    <div class="container">
+      <h1>Aprenda técnica, atendimento, precificação e marketing para crescer como nail designer</h1>
+      <p>
+        Conteúdo gratuito e prático para quem quer começar ou profissionalizar sua carreira
+        com unhas: do passo a passo técnico à gestão do seu negócio.
+      </p>
+      <div class="hero-ctas">
+        <a href="/comece-aqui/" class="btn-afiliado">Comece por aqui</a>
+        <a href="/materiais-para-nail-designer-iniciante/" class="btn-secundario">Ver materiais para iniciantes</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container-largo">
+    <h2>1. Comece do zero</h2>
+    <div class="grid-cards">
+      <article class="card">
+        <a href="/comece-aqui/">
+          <div class="card-corpo">
+            <h3>Comece Aqui</h3>
+            <p>A jornada completa em 7 passos para quem está começando agora.</p>
+          </div>
+        </a>
+      </article>
+      <article class="card">
+        <a href="/como-comecar-como-nail-designer/">
+          <div class="card-corpo">
+            <h3>Como começar como nail designer do zero</h3>
+            <p>Guia prático para dar os primeiros passos com segurança.</p>
+          </div>
+        </a>
+      </article>
+    </div>
+
+    <!-- AD SLOT: entre blocos da home (inserir código do AdSense aqui quando aprovado) -->
+
+    <h2>2. Materiais e equipamentos</h2>
+    <div class="grid-cards">
+      {SILOS.filter((s) => ['kits-iniciante', 'comparativos'].includes(s.slug)).map((silo) => (
+        <article class="card">
+          <a href={`/${silo.slug}/`}>
+            <div class="card-corpo">
+              <h3>{silo.titulo}</h3>
+              <p>{silo.descricao}</p>
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <h2>3. Técnicas de unhas</h2>
+    <div class="grid-cards">
+      {SILOS.filter((s) => ['alongamento', 'esmaltacao-gel', 'efeitos', 'cuidados'].includes(s.slug)).map((silo) => (
+        <article class="card">
+          <a href={`/${silo.slug}/`}>
+            <div class="card-corpo">
+              <h3>{silo.titulo}</h3>
+              <p>{silo.descricao}</p>
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <h2>4. Precificação e lucro</h2>
+    <div class="grid-cards">
+      {artigosPrecificacao.map((a) => (
+        <article class="card">
+          <a href={`/${a.slug}/`}>
+            <div class="card-corpo">
+              <h3>{a.data.title}</h3>
+              <p>{a.data.description}</p>
+            </div>
+          </a>
+        </article>
+      ))}
+      <article class="card">
+        <a href="/calculadora-preco-nail-designer/">
+          <div class="card-corpo">
+            <h3>Calculadora de preço</h3>
+            <p>Descubra o preço mínimo do seu serviço em segundos.</p>
+          </div>
+        </a>
+      </article>
+    </div>
+
+    <h2>5. Marketing para nail designer</h2>
+    <div class="grid-cards">
+      {artigosMarketing.map((a) => (
+        <article class="card">
+          <a href={`/${a.slug}/`}>
+            <div class="card-corpo">
+              <h3>{a.data.title}</h3>
+              <p>{a.data.description}</p>
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <!-- AD SLOT: entre cards da home (inserir código do AdSense aqui quando aprovado) -->
+
+    <h2>6. Atendimento e agenda</h2>
+    <div class="grid-cards">
+      <article class="card">
+        <a href="/cliente-desmarca-horario/">
+          <div class="card-corpo">
+            <h3>Cliente desmarcou horário: como evitar prejuízo</h3>
+            <p>Política de cancelamento e estratégias para reduzir faltas.</p>
+          </div>
+        </a>
+      </article>
+      <article class="card">
+        <a href="/mei-para-manicure-nail-designer/">
+          <div class="card-corpo">
+            <h3>MEI para manicure e nail designer</h3>
+            <p>O que saber antes de se formalizar.</p>
+          </div>
+        </a>
+      </article>
+    </div>
+
+    {recentesTodos.length > 0 && (
+      <>
+        <h2>7. Artigos mais recentes</h2>
+        <div class="grid-cards">
+          {recentesTodos.map((item) => (
+            <article class="card">
+              <a href={item.url}>
+                <div class="card-corpo">
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </div>
+              </a>
+            </article>
+          ))}
+        </div>
+      </>
+    )}
+
+    <h2>8. Produtos recomendados</h2>
+    <p>
+      Seleção organizada por categoria dos itens que mais aparecem nos nossos tutoriais.
+      <a href="/produtos-recomendados/"> Ver produtos recomendados →</a>
+    </p>
+
+    <h2>9. Ferramentas gratuitas</h2>
+    <p>
+      Calculadora de preço, checklist de atendimento, modelos de bio e ideias de posts.
+      <a href="/ferramentas-gratuitas/"> Ver todas as ferramentas →</a>
+    </p>
+
+    <h2>10. Não perca nenhum conteúdo novo</h2>
+    <p>
+      Em breve: lista de transmissão no WhatsApp e newsletter por e-mail com conteúdo exclusivo
+      de precificação e marketing. Volte em breve ou acompanhe pelo Instagram.
+    </p>
+  </div>
+</BaseLayout>

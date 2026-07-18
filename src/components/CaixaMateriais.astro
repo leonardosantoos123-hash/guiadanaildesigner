@@ -1,0 +1,67 @@
+---
+// CAIXA DE MATERIAIS — o bloco que mais converte.
+// Lista produtos com link de afiliado no topo do artigo.
+//
+// Uso em MDX:
+//   <CaixaMateriais
+//     titulo="O que você vai precisar"
+//     produtos={[
+//       { nome: "...", imagem: "/img/...", descricao: "...", link: "<<LINK_AFILIADO_AMAZON_xxx>>", loja: "Amazon" },
+//     ]}
+//   />
+//
+// Regras aplicadas:
+// - Todos os links: rel="sponsored nofollow noopener" + target="_blank".
+// - Imagens com width/height fixos → reserva espaço, evita CLS.
+// - SEM schema Product/Review (não fabricamos avaliações).
+
+interface Produto {
+  nome: string;
+  imagem: string;
+  descricao?: string;
+  link: string;
+  loja?: string; // Amazon, Mercado Livre, Shopee, AliExpress...
+}
+
+interface Props {
+  titulo?: string;
+  produtos: Produto[];
+}
+
+const { titulo = 'O que você vai precisar', produtos } = Astro.props;
+---
+<aside class="caixa-materiais" aria-label="Materiais recomendados">
+  <h3>🛒 {titulo}</h3>
+  <div class="lista-produtos">
+    {produtos.map((p) => (
+      <div class="produto">
+        <img
+          src={p.imagem}
+          alt={`Foto do produto ${p.nome}`}
+          width="88"
+          height="88"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="info">
+          <h4>{p.nome}</h4>
+          {p.descricao && <p>{p.descricao}</p>}
+          {p.loja && <span class="loja">Disponível na {p.loja}</span>}
+        </div>
+        <a
+          class="btn-afiliado"
+          href={p.link}
+          target="_blank"
+          rel="sponsored nofollow noopener"
+        >
+          Ver preço
+        </a>
+      </div>
+    ))}
+  </div>
+  <p class="nota-afiliado">
+    🔗 Os links acima são de afiliado. Se você comprar por eles, podemos receber
+    uma pequena comissão — <strong>sem nenhum custo extra para você</strong>.
+    Isso ajuda a manter os tutoriais gratuitos. <a href="/aviso-de-afiliados/">Saiba mais</a>.
+  </p>
+</aside>

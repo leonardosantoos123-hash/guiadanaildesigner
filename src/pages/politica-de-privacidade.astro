@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+<BaseLayout
+  title="Política de Privacidade — Guia da Nail Designer"
+  description="Como o Guia da Nail Designer coleta, usa e protege seus dados, em conformidade com a LGPD."
+  noindex={false}
+>
+  <div class="container">
+    <Breadcrumbs crumbs={[{ nome: 'Início', url: '/' }, { nome: 'Política de Privacidade' }]} />
+    <h1>Política de Privacidade</h1>
+
+    <p><em>Última atualização: {'<<verificar: data>>'}.</em></p>
+
+    <p>
+      Esta Política de Privacidade descreve como o <strong>Guia da Nail Designer</strong>
+      (“nós”) trata os dados dos visitantes do site
+      <strong>guiadanaildesigner.com.br</strong>, em conformidade com a Lei Geral
+      de Proteção de Dados (Lei nº 13.709/2018 — LGPD).
+    </p>
+
+    <h2>1. Dados que coletamos</h2>
+    <ul>
+      <li>
+        <strong>Dados de navegação:</strong> coletados automaticamente por
+        ferramentas de análise (como Google Analytics 4), incluindo páginas
+        visitadas, tempo de permanência, tipo de dispositivo e localização
+        aproximada (cidade/país). Esses dados são tratados de forma agregada.
+      </li>
+      <li>
+        <strong>Dados que você fornece:</strong> caso entre em contato por
+        e-mail, coletamos as informações que você nos enviar (nome, e-mail e
+        conteúdo da mensagem).
+      </li>
+    </ul>
+
+    <h2>2. Como usamos os dados</h2>
+    <ul>
+      <li>Entender o comportamento dos visitantes e melhorar o conteúdo.</li>
+      <li>Responder a contatos e solicitações.</li>
+      <li>Medir o desempenho de páginas e links.</li>
+    </ul>
+
+    <h2>3. Cookies</h2>
+    <p>
+      Utilizamos cookies próprios e de terceiros para análise e funcionamento do
+      site. Você pode gerenciar o consentimento a qualquer momento. Veja
+      detalhes na nossa <a href="/politica-de-cookies/">Política de Cookies</a>.
+    </p>
+
+    <h2>4. Compartilhamento com terceiros</h2>
+    <p>
+      Não vendemos seus dados. Compartilhamos informações apenas com provedores
+      que viabilizam o site, como Google (Analytics) e plataformas de afiliados,
+      que possuem suas próprias políticas de privacidade.
+    </p>
+
+    <h2>5. Links de afiliado e externos</h2>
+    <p>
+      Ao clicar em links de afiliado (Amazon, Mercado Livre, Shopee, AliExpress
+      etc.), você é direcionado a sites de terceiros com políticas próprias. Não
+      nos responsabilizamos pelo tratamento de dados nesses sites.
+    </p>
+
+    <h2>6. Seus direitos (LGPD)</h2>
+    <p>
+      Você pode solicitar acesso, correção, exclusão ou portabilidade dos seus
+      dados, bem como revogar consentimento. Para exercer esses direitos, entre
+      em contato pelo e-mail informado na página de <a href="/contato/">Contato</a>.
+    </p>
+
+    <h2>7. Alterações nesta política</h2>
+    <p>
+      Podemos atualizar esta política periodicamente. A data de última
+      atualização sempre constará no topo desta página.
+    </p>
+
+    <p style="font-size: 0.85rem; color: var(--cor-texto-suave);">
+      Este documento é um modelo base e não constitui aconselhamento jurídico.
+      Recomenda-se revisão por profissional antes da publicação definitiva.
+    </p>
+  </div>
+</BaseLayout>

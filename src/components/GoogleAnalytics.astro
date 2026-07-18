@@ -1,0 +1,31 @@
+---
+// Snippet do Google Analytics 4.
+// Só injeta o script se o GA4_ID estiver configurado (evita carregar tag inválida em dev)
+// E somente após consentimento de cookies (LGPD, modelo opt-in — ver CookieBanner.astro).
+import { GA4_ID } from '../consts.js';
+
+const ativo = GA4_ID && !GA4_ID.startsWith('<<');
+---
+{ativo && (
+  <script is:inline define:vars={{ GA4_ID }}>
+    (function carregarGA4SeConsentido() {
+      function injetarGA4() {
+        if (window.__ga4Carregado) return;
+        window.__ga4Carregado = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', GA4_ID);
+      }
+      if (localStorage.getItem('cookie-consent') === 'accepted') {
+        injetarGA4();
+      }
+      window.addEventListener('cookie-consent-accepted', injetarGA4);
+    })();
+  </script>
+)}

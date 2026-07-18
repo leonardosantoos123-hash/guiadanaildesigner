@@ -1,0 +1,21 @@
+---
+// Trilha de navegação visual. O schema BreadcrumbList correspondente é gerado
+// no TutorialLayout para garantir consistência entre o visual e o JSON-LD.
+interface Crumb {
+  nome: string;
+  url?: string; // ausente = item atual (sem link)
+}
+interface Props {
+  crumbs: Crumb[];
+}
+const { crumbs } = Astro.props;
+---
+<nav class="breadcrumbs" aria-label="Trilha de navegação">
+  <ol>
+    {crumbs.map((crumb) => (
+      <li>
+        {crumb.url ? <a href={crumb.url}>{crumb.nome}</a> : <span>{crumb.nome}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>

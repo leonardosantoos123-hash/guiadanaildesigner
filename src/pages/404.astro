@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SILOS } from '../consts.js';
+---
+<BaseLayout
+  title="Página não encontrada — Guia da Nail Designer"
+  description="A página que você procura não foi encontrada."
+  noindex={true}
+>
+  <div class="container" style="text-align:center;">
+    <h1>Ops! Página não encontrada 💅</h1>
+    <p>O link pode estar quebrado ou a página foi movida.</p>
+    <p>Que tal começar por uma destas categorias?</p>
+    <p>
+      {SILOS.map((silo) => (
+        <a href={`/${silo.slug}/`} class="badge-silo" style="margin:0.25rem;">
+          {silo.nome}
+        </a>
+      ))}
+    </p>
+    <p><a href="/">← Voltar para a página inicial</a></p>
+  </div>
+</BaseLayout>

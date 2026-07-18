@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE_URL } from '../consts.js';
+
+const title = 'Comece Aqui: o caminho para começar como nail designer';
+const description =
+  'Jornada completa para quem quer começar como nail designer: entenda a profissão, monte seu kit, aprenda a cobrar, divulgue e organize sua agenda.';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: 'Comece Aqui', item: `${SITE_URL}/comece-aqui/` },
+  ],
+};
+---
+<BaseLayout title={title} description={description} extraSchemas={[breadcrumbSchema]}>
+  <div class="container">
+    <Breadcrumbs crumbs={[{ nome: 'Início', url: '/' }, { nome: 'Comece Aqui' }]} />
+
+    <h1>Comece aqui</h1>
+    <p>
+      Se você não sabe por onde começar como nail designer, siga esta ordem. Cada passo linka
+      para o guia completo — sem pular etapa, sem se perder em conteúdo solto.
+    </p>
+
+    <ol class="jornada">
+      <li>
+        <h3>1. Entenda a profissão</h3>
+        <p>Antes de investir, entenda o que o dia a dia de nail designer realmente envolve — técnica, atendimento, agenda e gestão.</p>
+        <a href="/como-comecar-como-nail-designer/">Como começar como nail designer do zero →</a>
+      </li>
+      <li>
+        <h3>2. Aprenda os serviços principais</h3>
+        <p>Preparo da unha, esmaltação em gel e uma técnica de alongamento — nesta ordem.</p>
+        <a href="/cuidados/preparo-da-unha/">Como preparar a unha corretamente →</a>
+      </li>
+      <li>
+        <h3>3. Monte seu kit inicial</h3>
+        <p>Compre por prioridade, não por vontade. Veja o que comprar primeiro e o que pode esperar.</p>
+        <a href="/materiais-para-nail-designer-iniciante/">Lista de materiais para nail designer iniciante →</a>
+      </li>
+      <li>
+        <h3>4. Aprenda a cobrar</h3>
+        <p>Calcule seu preço com base em custo real, não em achismo ou preço de concorrente.</p>
+        <a href="/quanto-cobrar-alongamento-em-gel/">Quanto cobrar no alongamento em gel →</a>
+      </li>
+      <li>
+        <h3>5. Divulgue no Instagram e WhatsApp</h3>
+        <p>Bio clara, fotos boas e resposta rápida — isso converte mais que número de seguidores.</p>
+        <a href="/bio-para-instagram-nail-designer/">Bio para Instagram de nail designer →</a>
+      </li>
+      <li>
+        <h3>6. Organize sua agenda</h3>
+        <p>Defina política de cancelamento e lembrete de horário desde o primeiro dia, antes que a falta de clientes vire um problema recorrente.</p>
+        <a href="/cliente-desmarca-horario/">Como evitar prejuízo com cliente que desmarca →</a>
+      </li>
+      <li>
+        <h3>7. Fidelize suas clientes</h3>
+        <p>Cliente fiel vale mais que cliente nova. Construa uma base de retorno antes de tentar crescer rápido.</p>
+        <a href="/como-conseguir-clientes-nail-designer/">Como conseguir clientes como nail designer →</a>
+      </li>
+    </ol>
+
+    <p>
+      Quer ver todo o conteúdo técnico e de negócio organizado por tema? Veja
+      <a href="/blog/">todos os artigos</a> ou explore por categoria: <a href="/tecnicas/">Técnicas</a>,
+      <a href="/materiais/">Materiais</a>, <a href="/precificacao/">Precificação</a> e
+      <a href="/marketing/">Marketing</a>.
+    </p>
+  </div>
+</BaseLayout>

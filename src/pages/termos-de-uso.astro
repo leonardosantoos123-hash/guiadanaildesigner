@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+<BaseLayout
+  title="Termos de Uso — Guia da Nail Designer"
+  description="Termos de uso do site Guia da Nail Designer: condições de utilização, propriedade de conteúdo e limites de responsabilidade."
+  noindex={false}
+>
+  <div class="container">
+    <Breadcrumbs crumbs={[{ nome: 'Início', url: '/' }, { nome: 'Termos de Uso' }]} />
+    <h1>Termos de Uso</h1>
+
+    <p><em>Última atualização: {'<<verificar: data>>'}.</em></p>
+
+    <p>
+      Ao acessar e usar o <strong>guiadanaildesigner.com.br</strong> ("Site"), você concorda
+      com os termos descritos abaixo. Se não concordar, recomendamos não utilizar o Site.
+    </p>
+
+    <h2>1. Sobre o conteúdo</h2>
+    <p>
+      O conteúdo publicado tem finalidade educativa e informativa sobre técnicas de unhas,
+      gestão e marketing para nail designers. Não substitui um curso presencial com prática
+      supervisionada, nem orientação profissional individualizada (contábil, jurídica,
+      sanitária ou de saúde).
+    </p>
+
+    <h2>2. Uso responsável das informações</h2>
+    <p>
+      As técnicas, cálculos e orientações apresentados são gerais e podem precisar de
+      adaptação à sua realidade (região, legislação local, tipo de pele/unha da cliente).
+      O uso das informações é de responsabilidade de quem as aplica.
+    </p>
+
+    <h2>3. Links de afiliado</h2>
+    <p>
+      Este Site participa de programas de afiliados (Amazon, Mercado Livre, Shopee,
+      AliExpress, Hotmart, Eduzz e outros). Ao clicar em links marcados como afiliado e
+      realizar uma compra, podemos receber uma comissão, sem custo adicional para você. Veja
+      detalhes em nosso <a href="/aviso-de-afiliados/">Aviso de Afiliados</a>.
+    </p>
+
+    <h2>4. Propriedade intelectual</h2>
+    <p>
+      Textos, imagens e materiais originais deste Site são protegidos por direitos autorais.
+      A reprodução total ou parcial sem autorização prévia não é permitida, exceto
+      compartilhamento de trechos com citação da fonte e link para o conteúdo original.
+    </p>
+
+    <h2>5. Ferramentas gratuitas (calculadora e afins)</h2>
+    <p>
+      A calculadora de preço e demais ferramentas do Site fornecem estimativas com base nos
+      dados inseridos pelo usuário. Os resultados são referência, não garantia de resultado
+      financeiro — cada negócio tem variáveis próprias que a ferramenta não cobre.
+    </p>
+
+    <h2>6. Limitação de responsabilidade</h2>
+    <p>
+      O Site não se responsabiliza por decisões de negócio, resultados financeiros ou danos
+      decorrentes da aplicação das técnicas e informações aqui publicadas. Em temas sensíveis
+      (saúde, biossegurança, tributário/MEI, legislação), sempre recomendamos consultar fonte
+      oficial ou profissional habilitado.
+    </p>
+
+    <h2>7. Alterações destes termos</h2>
+    <p>
+      Podemos atualizar estes Termos periodicamente. A data de última atualização sempre
+      constará no topo desta página.
+    </p>
+
+    <p style="font-size: 0.85rem; color: var(--cor-texto-suave);">
+      Este documento é um modelo base e não constitui aconselhamento jurídico. Recomenda-se
+      revisão por profissional antes da publicação definitiva.
+    </p>
+  </div>
+</BaseLayout>

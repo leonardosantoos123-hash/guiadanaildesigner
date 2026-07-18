@@ -1,0 +1,17 @@
+---
+// CTA para navegação INTERNA (sem nofollow/target=_blank — diferente do CTA.astro,
+// que é reservado para links de afiliado externos).
+// Uso: <CTAInterno titulo="..." texto="..." botao="..." link="/pagina-interna/" />
+interface Props {
+  titulo: string;
+  texto: string;
+  botao: string;
+  link: string;
+}
+const { titulo, texto, botao, link } = Astro.props;
+---
+<div class="cta-box">
+  <h3>{titulo}</h3>
+  <p>{texto}</p>
+  <a class="btn-afiliado" href={link}>{botao}</a>
+</div>

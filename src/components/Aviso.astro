@@ -1,0 +1,12 @@
+---
+// Bloco de aviso/atenção (fundo amarelo). Para alertas e erros comuns.
+// Uso em MDX: <Aviso titulo="Atenção">Texto do aviso aqui.</Aviso>
+interface Props {
+  titulo?: string;
+}
+const { titulo = '⚠️ Atenção' } = Astro.props;
+---
+<div class="bloco-aviso" role="note">
+  <strong>{titulo}</strong>
+  <slot />
+</div>

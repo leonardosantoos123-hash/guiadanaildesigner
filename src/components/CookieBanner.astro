@@ -1,0 +1,39 @@
+---
+// Banner de consentimento de cookies (LGPD, modelo opt-in).
+// GA4 só é carregado após clique em "Aceitar" (ver GoogleAnalytics.astro).
+// Estado salvo em localStorage — não usa cookie próprio para isso.
+---
+<div id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
+  <p>
+    Usamos cookies para melhorar sua experiência e medir audiência. Você pode aceitar ou
+    recusar os cookies analíticos a qualquer momento. Saiba mais na nossa
+    <a href="/politica-de-cookies/">Política de Cookies</a>.
+  </p>
+  <div class="cookie-acoes">
+    <button type="button" id="cookie-recusar" class="btn-recusar">Recusar</button>
+    <button type="button" id="cookie-aceitar" class="btn-aceitar">Aceitar</button>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var banner = document.getElementById('cookie-banner');
+    if (!banner) return;
+
+    var consentimento = localStorage.getItem('cookie-consent');
+    if (!consentimento) {
+      banner.hidden = false;
+    }
+
+    document.getElementById('cookie-aceitar')?.addEventListener('click', function () {
+      localStorage.setItem('cookie-consent', 'accepted');
+      banner.hidden = true;
+      window.dispatchEvent(new Event('cookie-consent-accepted'));
+    });
+
+    document.getElementById('cookie-recusar')?.addEventListener('click', function () {
+      localStorage.setItem('cookie-consent', 'rejected');
+      banner.hidden = true;
+    });
+  })();
+</script>

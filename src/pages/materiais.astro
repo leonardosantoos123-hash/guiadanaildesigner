@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE_URL, SILOS } from '../consts.js';
+
+const title = 'Materiais e Equipamentos para Nail Designer';
+const description =
+  'Listas de materiais, comparativos de cabine, lixadeira e géis para nail designer montar o kit certo sem gastar dinheiro errado.';
+
+const silosMateriais = SILOS.filter((s) => ['kits-iniciante', 'comparativos'].includes(s.slug));
+
+const artigosMateriais = (await getCollection('artigos', ({ data }) => !data.draft && data.categoria === 'materiais'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: 'Materiais', item: `${SITE_URL}/materiais/` },
+  ],
+};
+---
+<BaseLayout title={title} description={description} extraSchemas={[breadcrumbSchema]}>
+  <div class="container-largo">
+    <div class="container" style="padding-left:0; padding-right:0;">
+      <Breadcrumbs crumbs={[{ nome: 'Início', url: '/' }, { nome: 'Materiais' }]} />
+      <h1>Materiais e equipamentos</h1>
+      <p>O que comprar, em que ordem, e como escolher entre as opções do mercado.</p>
+    </div>
+
+    {artigosMateriais.length > 0 && (
+      <>
+        <h2>Guias de compra</h2>
+        <div class="grid-cards">
+          {artigosMateriais.map((a) => (
+            <article class="card">
+              <a href={`/${a.slug}/`}>
+                <div class="card-corpo">
+                  <h3>{a.data.title}</h3>
+                  <p>{a.data.description}</p>
+                </div>
+              </a>
+            </article>
+          ))}
+        </div>
+      </>
+    )}
+
+    <h2>Comparativos e categorias</h2>
+    <div class="grid-cards">
+      {silosMateriais.map((silo) => (
+        <article class="card">
+          <a href={`/${silo.slug}/`}>
+            <div class="card-corpo">
+              <h3>{silo.titulo}</h3>
+              <p>{silo.descricao}</p>
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <p style="margin-top:2rem;">
+      Veja também a <a href="/produtos-recomendados/">página de produtos recomendados</a>.
+    </p>
+  </div>
+</BaseLayout>

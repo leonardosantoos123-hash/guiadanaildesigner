@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Bloqueia parâmetros de busca interna (evita conteúdo duplicado)
+Disallow: /busca/
+
+Sitemap: https://guiadanaildesigner.com.br/sitemap-index.xml

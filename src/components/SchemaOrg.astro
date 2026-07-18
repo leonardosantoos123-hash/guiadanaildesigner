@@ -1,0 +1,15 @@
+---
+// Injeta JSON-LD estruturado. Aceita um array de objetos schema já montados.
+// Nada de AggregateRating/Review falsos — apenas dados verificáveis.
+interface Props {
+  schemas: Record<string, any>[];
+}
+const { schemas } = Astro.props;
+---
+{schemas.map((schema) => (
+  <script
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(schema)}
+  />
+))}

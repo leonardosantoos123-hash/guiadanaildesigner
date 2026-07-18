@@ -1,0 +1,430 @@
+/* ============================================
+   Design tokens
+   ============================================ */
+:root {
+  /* Identidade: nude/rosé/dourado, com vinho para contraste — sem rosa forte */
+  --cor-primaria: #a8385d;         /* vinho rosado — marca, usado com moderação */
+  --cor-primaria-escura: #7a2743;
+  --cor-acento: #f1d9c8;           /* nude/bege suave */
+  --cor-dourado: #b8925a;          /* dourado discreto para detalhes */
+  --cor-texto: #3a2e2c;
+  --cor-texto-suave: #6b5c58;
+  --cor-fundo: #fffdfb;
+  --cor-fundo-suave: #faf3ec;      /* bege claro */
+  --cor-borda: #e8d9cc;
+  --cor-sucesso: #2e7d32;
+  --cor-aviso-fundo: #fdf3e3;
+  --cor-aviso-borda: #e0b96a;
+
+  --fonte-base: 'Georgia', 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  --fonte-titulo: 'Georgia', 'Segoe UI', system-ui, serif;
+  --largura-maxima: 760px;
+  --largura-larga: 1100px;
+  --raio: 12px;
+  --sombra: 0 2px 14px rgba(58, 46, 44, 0.08);
+}
+
+/* ============================================
+   Reset leve
+   ============================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--fonte-base);
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+  line-height: 1.7;
+  font-size: 18px;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--cor-primaria); text-decoration: underline; text-underline-offset: 2px; }
+a:hover { color: var(--cor-primaria-escura); }
+
+/* ============================================
+   Layout
+   ============================================ */
+.container {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+.container-largo { max-width: var(--largura-larga); margin: 0 auto; padding: 0 1.25rem; }
+
+main { padding: 2rem 0 4rem; }
+
+/* ============================================
+   Tipografia
+   ============================================ */
+h1, h2, h3 { font-family: var(--fonte-titulo); font-weight: 700; }
+h1 { font-size: 2.1rem; line-height: 1.25; margin: 0 0 1rem; color: var(--cor-texto); }
+h2 { font-size: 1.55rem; line-height: 1.3; margin: 2.5rem 0 1rem; color: var(--cor-primaria-escura); }
+h3 { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; }
+p { margin: 0 0 1.1rem; }
+ul, ol { margin: 0 0 1.1rem; padding-left: 1.4rem; }
+li { margin-bottom: 0.4rem; }
+
+/* ============================================
+   Cabeçalho
+   ============================================ */
+.site-header {
+  border-bottom: 1px solid var(--cor-borda);
+  background: var(--cor-fundo);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.site-header .container-largo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+.logo { font-weight: 800; font-size: 1.15rem; color: var(--cor-primaria); text-decoration: none; }
+.logo span { color: var(--cor-texto); }
+.nav-principal ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; list-style: none; margin: 0; padding: 0; }
+.nav-principal a { color: var(--cor-texto-suave); text-decoration: none; font-size: 0.95rem; font-weight: 600; }
+.nav-principal a:hover { color: var(--cor-primaria); }
+
+/* ============================================
+   Rodapé
+   ============================================ */
+.site-footer {
+  border-top: 1px solid var(--cor-borda);
+  background: var(--cor-fundo-suave);
+  padding: 2.5rem 0;
+  margin-top: 3rem;
+  font-size: 0.92rem;
+  color: var(--cor-texto-suave);
+}
+.site-footer .footer-grid { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; }
+.site-footer h4 { margin: 0 0 0.6rem; color: var(--cor-texto); font-size: 1rem; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+.site-footer a { color: var(--cor-texto-suave); text-decoration: none; }
+.site-footer a:hover { color: var(--cor-primaria); }
+.footer-base { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--cor-borda); font-size: 0.85rem; }
+
+/* ============================================
+   Breadcrumbs
+   ============================================ */
+.breadcrumbs { font-size: 0.85rem; color: var(--cor-texto-suave); margin-bottom: 1.5rem; }
+.breadcrumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; margin: 0; }
+.breadcrumbs li::after { content: '›'; margin-left: 0.4rem; color: var(--cor-acento); }
+.breadcrumbs li:last-child::after { content: ''; }
+.breadcrumbs a { color: var(--cor-texto-suave); text-decoration: none; }
+
+/* ============================================
+   Índice (TOC)
+   ============================================ */
+.toc {
+  background: var(--cor-fundo-suave);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 1.1rem 1.4rem;
+  margin: 1.5rem 0 2rem;
+}
+.toc strong { display: block; margin-bottom: 0.5rem; color: var(--cor-primaria-escura); }
+.toc ol { margin: 0; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+
+/* ============================================
+   Caixa de materiais (afiliados)
+   ============================================ */
+.caixa-materiais {
+  border: 2px solid var(--cor-acento);
+  border-radius: var(--raio);
+  padding: 1.25rem;
+  margin: 2rem 0;
+  background: var(--cor-fundo-suave);
+}
+.caixa-materiais > h3 { margin-top: 0; color: var(--cor-primaria-escura); }
+.caixa-materiais .lista-produtos { display: grid; gap: 1rem; }
+.produto {
+  display: grid;
+  grid-template-columns: 88px 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 0.85rem;
+}
+.produto img {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #fff;
+}
+.produto .info h4 { margin: 0 0 0.25rem; font-size: 1.02rem; }
+.produto .info p { margin: 0; font-size: 0.9rem; color: var(--cor-texto-suave); }
+.produto .loja { display: inline-block; font-size: 0.78rem; color: var(--cor-texto-suave); margin-top: 0.3rem; }
+.btn-afiliado {
+  display: inline-block;
+  background: var(--cor-primaria);
+  color: #fff !important;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  transition: background 0.15s ease;
+}
+.btn-afiliado:hover { background: var(--cor-primaria-escura); }
+.caixa-materiais .nota-afiliado { font-size: 0.8rem; color: var(--cor-texto-suave); margin: 1rem 0 0; }
+
+@media (max-width: 560px) {
+  .produto { grid-template-columns: 64px 1fr; grid-template-areas: 'img info' 'btn btn'; }
+  .produto img { width: 64px; height: 64px; grid-area: img; }
+  .produto .info { grid-area: info; }
+  .produto .btn-afiliado { grid-area: btn; text-align: center; }
+}
+
+/* ============================================
+   Tabela comparativa
+   ============================================ */
+.tabela-comparativa { overflow-x: auto; margin: 2rem 0; }
+.tabela-comparativa table { width: 100%; border-collapse: collapse; min-width: 480px; }
+.tabela-comparativa th, .tabela-comparativa td {
+  border: 1px solid var(--cor-borda);
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  font-size: 0.95rem;
+}
+.tabela-comparativa thead th { background: var(--cor-primaria); color: #fff; }
+.tabela-comparativa tbody tr:nth-child(even) { background: var(--cor-fundo-suave); }
+
+/* ============================================
+   Blocos de aviso / dica
+   ============================================ */
+.bloco-aviso {
+  border-left: 4px solid var(--cor-aviso-borda);
+  background: var(--cor-aviso-fundo);
+  padding: 1rem 1.2rem;
+  border-radius: 0 var(--raio) var(--raio) 0;
+  margin: 1.75rem 0;
+}
+.bloco-dica {
+  border-left: 4px solid var(--cor-primaria);
+  background: var(--cor-fundo-suave);
+  padding: 1rem 1.2rem;
+  border-radius: 0 var(--raio) var(--raio) 0;
+  margin: 1.75rem 0;
+}
+.bloco-aviso strong, .bloco-dica strong { display: block; margin-bottom: 0.25rem; }
+.bloco-aviso p:last-child, .bloco-dica p:last-child { margin-bottom: 0; }
+
+/* ============================================
+   FAQ
+   ============================================ */
+.faq { margin: 2.5rem 0; }
+.faq details {
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 0.75rem;
+  background: #fff;
+}
+.faq summary { font-weight: 700; cursor: pointer; color: var(--cor-texto); }
+.faq summary::marker { color: var(--cor-primaria); }
+.faq details[open] summary { margin-bottom: 0.6rem; }
+
+/* ============================================
+   CTA
+   ============================================ */
+.cta-box {
+  background: linear-gradient(135deg, var(--cor-primaria), var(--cor-primaria-escura));
+  color: #fff;
+  border-radius: var(--raio);
+  padding: 1.75rem;
+  text-align: center;
+  margin: 2.5rem 0;
+}
+.cta-box h3 { color: #fff; margin-top: 0; }
+.cta-box .btn-afiliado { background: #fff; color: var(--cor-primaria) !important; margin-top: 0.5rem; }
+.cta-box .btn-afiliado:hover { background: var(--cor-acento); }
+
+/* ============================================
+   Cards (home / pilar)
+   ============================================ */
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.25rem; margin: 1.5rem 0; }
+.card {
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  overflow: hidden;
+  background: #fff;
+  box-shadow: var(--sombra);
+  transition: transform 0.15s ease;
+}
+.card:hover { transform: translateY(-3px); }
+.card a { text-decoration: none; color: inherit; }
+.card .card-corpo { padding: 1rem 1.2rem 1.25rem; }
+.card h3 { margin: 0 0 0.4rem; font-size: 1.1rem; color: var(--cor-primaria-escura); }
+.card p { margin: 0; font-size: 0.92rem; color: var(--cor-texto-suave); }
+.card .card-img { aspect-ratio: 16 / 9; background: var(--cor-acento); object-fit: cover; width: 100%; }
+
+/* Badge de silo */
+.badge-silo {
+  display: inline-block;
+  background: var(--cor-acento);
+  color: var(--cor-primaria-escura);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+/* Hero da home */
+.hero {
+  background: linear-gradient(180deg, var(--cor-fundo-suave), var(--cor-fundo));
+  text-align: center;
+  padding: 3.5rem 1.25rem;
+  border-bottom: 1px solid var(--cor-borda);
+}
+.hero h1 { font-size: 2.4rem; max-width: 780px; margin: 0 auto 1rem; }
+.hero p { font-size: 1.15rem; color: var(--cor-texto-suave); max-width: 600px; margin: 0 auto; }
+.hero-ctas { display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap; margin-top: 1.75rem; }
+.btn-secundario {
+  display: inline-block;
+  background: transparent;
+  color: var(--cor-primaria-escura) !important;
+  border: 1.5px solid var(--cor-primaria);
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
+.btn-secundario:hover { background: var(--cor-acento); }
+.hero .btn-afiliado { border-radius: 999px; padding: 0.65rem 1.3rem; }
+
+/* Acessibilidade: pular para conteúdo */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--cor-primaria);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  z-index: 100;
+}
+.skip-link:focus { left: 0; }
+
+.meta-artigo { font-size: 0.88rem; color: var(--cor-texto-suave); margin-bottom: 1.5rem; }
+
+/* ============================================
+   Calculadora de preço
+   ============================================ */
+.calculadora-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.1rem;
+  background: var(--cor-fundo-suave);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 1.5rem;
+  margin: 1.5rem 0 2rem;
+}
+.calculadora-form .campo { display: flex; flex-direction: column; gap: 0.35rem; }
+.calculadora-form label { font-size: 0.88rem; font-weight: 700; color: var(--cor-texto); }
+.calculadora-form input {
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  font-size: 1rem;
+  font-family: inherit;
+}
+.calculadora-form button { grid-column: 1 / -1; justify-self: start; font-size: 1rem; padding: 0.75rem 1.5rem; }
+
+.resultado-calculadora {
+  background: #fff;
+  border: 2px solid var(--cor-primaria);
+  border-radius: var(--raio);
+  padding: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+.resultado-calculadora h2 { margin-top: 0; }
+#resultadoAlerta { color: #a15c00; font-weight: 600; }
+
+/* ============================================
+   Jornada "Comece Aqui"
+   ============================================ */
+.jornada { list-style: none; margin: 2rem 0; padding: 0; counter-reset: passo; }
+.jornada li {
+  counter-increment: passo;
+  position: relative;
+  padding: 0 0 1.75rem 3rem;
+  border-left: 2px solid var(--cor-borda);
+  margin-left: 1rem;
+}
+.jornada li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.jornada li::before {
+  content: counter(passo);
+  position: absolute;
+  left: -1.1rem;
+  top: 0;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--cor-primaria);
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.jornada h3 { margin: 0 0 0.4rem; }
+.jornada p { margin: 0 0 0.5rem; color: var(--cor-texto-suave); }
+
+/* ============================================
+   Ferramentas / Produtos recomendados
+   ============================================ */
+.grid-ferramentas { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.25rem; margin: 1.5rem 0; }
+.ferramenta-card {
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 1.25rem;
+  background: #fff;
+  box-shadow: var(--sombra);
+}
+.ferramenta-card h3 { margin: 0 0 0.5rem; color: var(--cor-primaria-escura); }
+.ferramenta-card p { font-size: 0.92rem; color: var(--cor-texto-suave); margin: 0 0 0.9rem; }
+
+/* ============================================
+   Banner de cookies (LGPD)
+   ============================================ */
+.cookie-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: var(--cor-texto);
+  color: #fff;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.cookie-banner p { margin: 0; font-size: 0.9rem; max-width: 640px; }
+.cookie-banner a { color: #fff; text-decoration: underline; }
+.cookie-banner .cookie-acoes { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.cookie-banner button {
+  border: none;
+  border-radius: 8px;
+  padding: 0.55rem 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.cookie-banner .btn-aceitar { background: var(--cor-primaria); color: #fff; }
+.cookie-banner .btn-recusar { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.5); }

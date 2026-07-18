@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+<BaseLayout
+  title="Sobre — Guia da Nail Designer"
+  description="Conheça o Guia da Nail Designer: quem está por trás dos tutoriais e por que ensinamos você a fazer suas próprias unhas em casa."
+>
+  <div class="container">
+    <Breadcrumbs crumbs={[{ nome: 'Início', url: '/' }, { nome: 'Sobre' }]} />
+    <h1>Sobre o Guia da Nail Designer</h1>
+
+    <p>
+      O <strong>Guia da Nail Designer</strong> nasceu de uma ideia simples: fazer
+      unhas bonitas e duradouras em casa não precisa ser complicado nem caro.
+      Muita gente desiste no começo por causa de informação confusa, produto
+      errado ou medo de danificar a unha natural. Nosso objetivo é eliminar essas
+      barreiras com tutoriais claros, honestos e testados.
+    </p>
+
+    <h2>O que você encontra aqui</h2>
+    <ul>
+      <li>Tutoriais passo a passo de alongamento (fibra de vidro, molde F1, tips).</li>
+      <li>Guias de esmaltação em gel com durabilidade profissional.</li>
+      <li>Efeitos populares: baby boomer, francesinha, encapsulada e mais.</li>
+      <li>Listas de compras realistas para quem está começando.</li>
+      <li>Comparativos honestos para você escolher bem antes de gastar.</li>
+    </ul>
+
+    <h2>Nosso compromisso</h2>
+    <p>
+      Todo o conteúdo é <strong>gratuito</strong>. Para manter o site no ar,
+      usamos links de afiliado: quando você compra um produto recomendado por
+      meio dos nossos links, podemos receber uma pequena comissão, sem nenhum
+      custo extra para você. Só recomendamos itens que realmente fazem sentido
+      para o resultado do tutorial. Leia nosso
+      <a href="/aviso-de-afiliados/">Aviso de Afiliados</a> para entender como isso funciona.
+    </p>
+
+    <p>
+      <em>
+        Importante: somos um site educativo. As informações aqui não substituem
+        orientação de um profissional, especialmente em casos de alergias,
+        sensibilidades ou problemas de saúde nas unhas.
+      </em>
+    </p>
+
+    <h2>Fale com a gente</h2>
+    <p>
+      Tem dúvida, sugestão de tutorial ou encontrou algo desatualizado?
+      Adoramos feedback — fale conosco pela página de
+      <a href="/contato/">Contato</a>.
+    </p>
+  </div>
+</BaseLayout>

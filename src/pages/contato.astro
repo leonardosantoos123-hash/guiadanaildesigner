@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+<BaseLayout
+  title="Contato — Guia da Nail Designer"
+  description="Entre em contato com o Guia da Nail Designer: dúvidas, sugestões de tutoriais, parcerias e correções."
+>
+  <div class="container">
+    <Breadcrumbs crumbs={[{ nome: 'Início', url: '/' }, { nome: 'Contato' }]} />
+    <h1>Contato</h1>
+
+    <p>
+      Quer sugerir um tutorial, tirar uma dúvida, falar sobre parceria ou
+      apontar uma correção? Será um prazer responder.
+    </p>
+
+    <p>
+      <strong>E-mail:</strong>
+      <a href="mailto:<<SEU_EMAIL_DE_CONTATO>>">&lt;&lt;SEU_EMAIL_DE_CONTATO&gt;&gt;</a>
+    </p>
+
+    <p>
+      <strong>Instagram:</strong>
+      <a href="<<LINK_INSTAGRAM>>" target="_blank" rel="noopener">@guiadanaildesigner</a>
+    </p>
+
+    <p style="font-size: 0.9rem; color: var(--cor-texto-suave);">
+      Respondemos em até {'<<verificar: prazo, ex.: 3 dias úteis>>'}. Para parcerias
+      com marcas, descreva o produto e a proposta no e-mail.
+    </p>
+  </div>
+</BaseLayout>

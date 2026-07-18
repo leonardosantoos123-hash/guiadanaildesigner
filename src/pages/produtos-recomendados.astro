@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CaixaMateriais from '../components/CaixaMateriais.astro';
+import AvisoAfiliadoContextual from '../components/AvisoAfiliadoContextual.astro';
+import { SITE_URL } from '../consts.js';
+
+const title = 'Produtos Recomendados para Nail Designer';
+const description =
+  'Seleção de produtos recomendados para nail designer: cabines, géis, brocas, fibra de vidro e acessórios, organizados por categoria.';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: 'Produtos Recomendados', item: `${SITE_URL}/produtos-recomendados/` },
+  ],
+};
+---
+<BaseLayout title={title} description={description} extraSchemas={[breadcrumbSchema]}>
+  <div class="container">
+    <Breadcrumbs crumbs={[{ nome: 'Início', url: '/' }, { nome: 'Produtos Recomendados' }]} />
+
+    <h1>Produtos recomendados</h1>
+    <p>
+      Seleção organizada por categoria com os itens que mais aparecem nos nossos tutoriais.
+      Os links de afiliado serão adicionados assim que os cadastros nos programas parceiros
+      forem aprovados — por enquanto, use esta página como checklist de compra.
+    </p>
+
+    <AvisoAfiliadoContextual />
+
+    <h2>Preparo e biossegurança</h2>
+    <CaixaMateriais
+      titulo="Preparo e biossegurança"
+      produtos={[
+        { nome: "Empurrador de cutícula", imagem: "/img/produtos/empurrador.jpg", link: "<<LINK_AFILIADO_AMAZON_empurrador>>", loja: "Amazon" },
+        { nome: "Alicate de cutícula", imagem: "/img/produtos/alicate.jpg", link: "<<LINK_AFILIADO_MERCADOLIVRE_alicate>>", loja: "Mercado Livre" },
+        { nome: "Kit de lixas e búfer", imagem: "/img/produtos/lixas.jpg", link: "<<LINK_AFILIADO_SHOPEE_lixas>>", loja: "Shopee" },
+        { nome: "Álcool 70%", imagem: "/img/produtos/alcool.jpg", link: "<<LINK_AFILIADO_AMAZON_alcool>>", loja: "Amazon" },
+      ]}
+    />
+
+    <h2>Esmaltação em gel</h2>
+    <CaixaMateriais
+      titulo="Esmaltação em gel"
+      produtos={[
+        { nome: "Cabine LED + UV", imagem: "/img/produtos/cabine-led-uv.jpg", link: "<<LINK_AFILIADO_AMAZON_cabine>>", loja: "Amazon" },
+        { nome: "Base e top coat de gel", imagem: "/img/produtos/base-top.jpg", link: "<<LINK_AFILIADO_AMAZON_basetop>>", loja: "Amazon" },
+        { nome: "Esmalte em gel", imagem: "/img/produtos/esmalte-gel.jpg", link: "<<LINK_AFILIADO_MERCADOLIVRE_esmaltegel>>", loja: "Mercado Livre" },
+      ]}
+    />
+
+    <h2>Alongamento</h2>
+    <CaixaMateriais
+      titulo="Alongamento"
+      produtos={[
+        { nome: "Fibra de vidro", imagem: "/img/produtos/fibra-de-vidro.jpg", link: "<<LINK_AFILIADO_AMAZON_fibra>>", loja: "Amazon" },
+        { nome: "Gel construtor", imagem: "/img/produtos/gel-construtor.jpg", link: "<<LINK_AFILIADO_AMAZON_gelconstrutor>>", loja: "Amazon" },
+        { nome: "Kit de tips postiças", imagem: "/img/produtos/tips.jpg", link: "<<LINK_AFILIADO_MERCADOLIVRE_tips>>", loja: "Mercado Livre" },
+      ]}
+    />
+
+    <h2>Equipamentos</h2>
+    <CaixaMateriais
+      titulo="Equipamentos"
+      produtos={[
+        { nome: "Lixadeira elétrica com controle de velocidade", imagem: "/img/produtos/lixadeira.jpg", link: "<<LINK_AFILIADO_AMAZON_lixadeira>>", loja: "Amazon" },
+        { nome: "Kit de brocas variadas", imagem: "/img/produtos/brocas.jpg", link: "<<LINK_AFILIADO_SHOPEE_brocas>>", loja: "Shopee" },
+      ]}
+    />
+
+    <p>
+      Veja também os comparativos detalhados: <a href="/comparativos/melhor-cabine-led/">melhores cabines LED</a>,
+      <a href="/comparativos/broca-eletrica/">broca elétrica: qual comprar</a> e
+      <a href="/comparativos/melhor-gel/">melhor gel para unhas</a>.
+    </p>
+  </div>
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+// Índice (table of contents) automático a partir dos headings do MDX.
+// Recebe o array `headings` que o render() da Content Collection retorna.
+// Mostra apenas H2 (depth === 2) para um índice limpo.
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+interface Props {
+  headings: Heading[];
+}
+const { headings } = Astro.props;
+const itens = headings.filter((h) => h.depth === 2);
+---
+{itens.length > 1 && (
+  <nav class="toc" aria-label="Índice do artigo">
+    <strong>Neste tutorial você vai ver:</strong>
+    <ol>
+      {itens.map((h) => (
+        <li><a href={`#${h.slug}`}>{h.text}</a></li>
+      ))}
+    </ol>
+  </nav>
+)}

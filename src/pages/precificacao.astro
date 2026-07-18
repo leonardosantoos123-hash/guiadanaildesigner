@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE_URL } from '../consts.js';
+
+const title = 'Precificação e Lucro para Nail Designer';
+const description =
+  'Como calcular quanto cobrar, montar tabela de preços e evitar prejuízo como nail designer — com calculadora gratuita.';
+
+const artigosPrecificacao = (
+  await getCollection('artigos', ({ data }) => !data.draft && ['precificacao', 'atendimento'].includes(data.categoria))
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: 'Precificação', item: `${SITE_URL}/precificacao/` },
+  ],
+};
+---
+<BaseLayout title={title} description={description} extraSchemas={[breadcrumbSchema]}>
+  <div class="container-largo">
+    <div class="container" style="padding-left:0; padding-right:0;">
+      <Breadcrumbs crumbs={[{ nome: 'Início', url: '/' }, { nome: 'Precificação' }]} />
+      <h1>Precificação e lucro</h1>
+      <p>
+        Cobrar certo é o que separa quem vive de unhas de quem trabalha exausta sem ver o
+        dinheiro sobrar. Comece pela <a href="/calculadora-preco-nail-designer/">calculadora de preço</a>.
+      </p>
+    </div>
+
+    <div class="grid-cards">
+      {artigosPrecificacao.map((a) => (
+        <article class="card">
+          <a href={`/${a.slug}/`}>
+            <div class="card-corpo">
+              <h3>{a.data.title}</h3>
+              <p>{a.data.description}</p>
+            </div>
+          </a>
+        </article>
+      ))}
+      <article class="card">
+        <a href="/calculadora-preco-nail-designer/">
+          <div class="card-corpo">
+            <h3>Calculadora de preço</h3>
+            <p>Ferramenta gratuita: insira seus custos e receba o preço mínimo recomendado.</p>
+          </div>
+        </a>
+      </article>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+// Bloco de FAQ visual (accordion nativo <details>).
+// O FAQPage schema correspondente é gerado no TutorialLayout a partir do mesmo
+// array `faq` do frontmatter, garantindo que visual e JSON-LD nunca divirjam.
+interface ItemFAQ {
+  pergunta: string;
+  resposta: string;
+}
+interface Props {
+  itens: ItemFAQ[];
+  titulo?: string;
+}
+const { itens, titulo = 'Perguntas frequentes' } = Astro.props;
+---
+{itens && itens.length > 0 && (
+  <section class="faq" aria-label="Perguntas frequentes">
+    <h2 id="faq">{titulo}</h2>
+    {itens.map((item) => (
+      <details>
+        <summary>{item.pergunta}</summary>
+        <div set:html={item.resposta} />
+      </details>
+    ))}
+  </section>
+)}
